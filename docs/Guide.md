@@ -1,51 +1,49 @@
-# Appdeck for Mac
+# Install and use Appdeck
 
-## Install Appdeck
+Appdeck decrypts IPA archives on your Mac and writes a new file to your chosen folder. You can start with a local IPA or an app from your Apple Account.
 
-Use a copy of the Appdeck disk image provided by the release owner. Open the DMG in Finder, drag Appdeck to **Applications**, eject the image, and open Appdeck. The private product repository contains the guide and media. The install package is distributed separately.
+## Install on macOS
 
-Appdeck 1.0.0 requires macOS 26 or later. The local development build installs in your user Applications folder. Public distribution requires a Developer ID–signed, notarized package.
+Use macOS 26 or later. If you have an Appdeck disk image, open it in Finder, drag Appdeck into Applications, eject the disk image and launch Appdeck. I publish the guide and media in this repository. An installer and a live app-update feed are separate releases.
 
-## First launch
+The setup assistant opens inside the main window. To return to it later, choose **Store → Setup Assistant**.
 
-The setup assistant opens inside the app window. Use **Browse First** to explore the Store at any time before setup is finished. To return, choose **Store → Setup Assistant**.
+1. Click **Continue** on the welcome page. If ipadecrypt is missing, choose **Check for Updates**, then **Install ipadecrypt**. Appdeck downloads the official binary, verifies its release digest and installs it system-wide. macOS can request administrator authorization for the install location.
+2. Sign in with the Apple Account that owns your apps. The password field appears below the email field. Appdeck uses ipadecrypt’s local Store session and recognizes an existing sign-in. I do not receive your account credentials.
+3. Check the setup status. A Store session and a local decryption credential are separate requirements. Restarting ipadecrypt 0.9.0’s device assistant asks Apple to authenticate again.
+4. Choose **Prefer to save elsewhere?** to pick your output folder. You can change it later under **Settings → Store → Download folder**.
 
-1. **Download and decrypt IPAs** shows whether ipadecrypt is installed. Appdeck can download its official build, check the SHA-256 digest and executable version, and install it system-wide. macOS may request administrator authorization for the installation location.
-2. **Your Apple Account** uses the account that owns your apps. The password field appears below the email, followed by a verification field if Apple requires one. The local ipadecrypt process handles authentication. Appdeck’s developer receives no sign-in details.
-3. **Account key** shows whether the local ipadecrypt setup is ready for IPA processing. The Store session and local decryption credential are separate. A completed Store sign-in can therefore appear alongside an unfinished setup.
-4. **Ready for downloads** shows the destination. Choose **Prefer to save elsewhere?** to pick another folder, then choose **Discover Apps**.
+## Decrypt a local IPA
 
-Appdeck and the standard CLI use the same local ipadecrypt account directory. A saved Store session lets Appdeck skip its account page. If you explicitly restart ipadecrypt’s setup assistant, version 0.9.0 authenticates with Apple again. The saved account name comes from ipadecrypt when Apple supplies it. With Contacts permission, a matching My Card can provide a photo.
+Drop one or more files onto **Downloads** or choose **Import IPAs…**. Appdeck reads the archive metadata locally and writes the result to a new file. Your input stays in place. Local imports have a separate processing slot, so a Store download and a local import can run at the same time. Additional jobs of the same kind wait their turn.
 
-## Choose a package
+## Download and decrypt a Store app
 
-Open a product page and select **Download IPA**. **Choose a version** lists available historical build IDs. An app with an identical marketing version can still have multiple builds. Appdeck verifies the product and build IDs against the resulting archive.
+Open an app and choose **Download IPA**. To select a historical build, open **Choose a version**. A marketing version can correspond to several external build IDs. Availability depends on your storefront and account.
 
-**Automatic** uses the Store package. **iOS** and **iPadOS** verify the device family of the package the Store supplies. A universal archive can support both. **watchOS · companion app** preserves and checks a Watch app embedded in the phone package. Standalone watchOS and tvOS packages use a local IPA. These choices reflect the package inputs available in ipadecrypt 0.9.0.
+During **Preparing download…**, ipadecrypt may need several minutes before it reports the first bytes. The download starts automatically. Progress, size and speed belong to the individual job. **Pause queue** holds waiting jobs, and **Cancel** applies to the selected job. After relaunch, **Resume queue** continues waiting jobs with their original folder and build selection.
 
-## Downloads and storage
+**Automatic** uses the Store package. The iOS and iPadOS selections check the device family in that package. A watch companion is an embedded app in a phone package. Standalone watchOS and tvOS selections take a local IPA.
 
-Choose **Settings → Store → Download folder** to change where new jobs save files. Jobs already in the queue keep the folder selected when they were added. Local imports leave the source file available and write the result under a new name. Appdeck checks free space on the needed volumes and checks it again as a Store download reports its size.
+## Inspect or remove a result
 
-Choose **Pause queue** to hold waiting jobs. The active job finishes. **Resume queue** continues waiting jobs, including those restored after a quit. A failed job can be retried individually. A matching Store account is required to resume a Store download.
+**Saved IPAs** reads your selected folder, including existing archives. Appdeck prefers embedded artwork. For a known Store item, verified Store artwork can supply a missing icon. Archives without usable artwork show their initial. Version, platform and file size appear when available.
 
-Select an IPA in Downloads and press **Space** for Quick Look. The preview reads its embedded metadata locally. The Finder button reveals the original file.
+Select an archive and press **Space** for Quick Look. Its inspector displays the bundle ID, version, build, minimum OS, supported devices and embedded extensions. Use the folder button to reveal the file in Finder. **Move to Trash** moves the saved copy to the macOS Trash, where Finder can restore it.
 
 ## Updates
 
-**Settings → Download & decrypt** checks ipadecrypt against its official GitHub releases. **Appdeck → Check for Appdeck updates…** and **Settings → App updates** use Appdeck’s signed Sparkle feed. Automatic checks and downloads can be enabled independently in Settings as supported by Sparkle.
+**Settings → Download & decrypt** checks ipadecrypt’s official releases. **Appdeck → Check for Appdeck updates…** uses Sparkle. Once I provide a signed package and reachable feed, installed clients can receive Appdeck updates. [Sparkle publishing](https://sparkle-project.org/documentation/publishing/)
 
-An update is available to installed clients once the release owner provides a reachable feed and signed package. The private documentation repository does not serve install packages or an update feed. [Sparkle update publishing](https://sparkle-project.org/documentation/publishing/)
-
-## Keyboard and privacy
+## Keyboard shortcuts
 
 | Shortcut | Action |
 | --- | --- |
-| Command–F | Search the Store |
-| Command–1 through Command–4 | Discover, Top Charts, Downloads, Watchlist |
-| Command–O | Import local IPAs |
+| Command–O | Import IPAs |
 | Space | Inspect a selected IPA |
-| Escape | Close the screenshot viewer or return from a product |
-| Command–Comma | Settings |
+| Escape | Close a preview or return from a product |
+| Command–F | Search the Store |
+| Command–1 through Command–4 | Discover, Top Charts, Downloads or Watchlist |
+| Command–Comma | Open Settings |
 
-Appdeck stores the watchlist, local price observations and queue in the user’s Application Support folder. IPA exports go to the selected folder. Apple Account data remains in ipadecrypt’s local configuration. Regional price and historical version lookups use public Store IDs.
+[Back to Appdeck](../README.md) · [Gallery](Gallery.md)
