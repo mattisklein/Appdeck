@@ -1,6 +1,6 @@
 # Sources and attribution
 
-I built Appdeck as a native Mac interface for working with IPA files. These projects and services make its workflows possible.
+I built Appdeck as a native Mac App Store browser with direct IPA downloads and local decryption. These projects and services make its workflows possible.
 
 | Component | Use in Appdeck |
 | --- | --- |
@@ -13,7 +13,7 @@ I built Appdeck as a native Mac interface for working with IPA files. These proj
 
 ## Apps shown in the gallery
 
-The library and inspector use public releases of [iSH](https://github.com/ish-app/ish), [Delta](https://github.com/rileytestut/Delta) and [UTM Remote](https://github.com/utmapp/UTM). [VLC](https://www.videolan.org/vlc/download-ios.html) appears in the queue. The app names, icons and publisher artwork belong to their respective owners. I used an isolated library for the captures. The Store and import progress shown together was staged for the walkthrough.
+Store screenshots show public catalog listings and publisher artwork supplied by Apple. The library and inspector use public releases of [iSH](https://github.com/ish-app/ish), [Delta](https://github.com/rileytestut/Delta) and [UTM Remote](https://github.com/utmapp/UTM). [VLC](https://www.videolan.org/vlc/download-ios.html) appears in the queue. The app names, icons and publisher artwork belong to their respective owners. I used an isolated library for the captures. The Store and import progress shown together was staged for the walkthrough.
 
 The opening composition for the welcome film was created with an image-generation model from real Appdeck screenshots. The interface close-ups use the original captures.
 

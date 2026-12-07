@@ -1,17 +1,39 @@
 # Install and use Appdeck
 
-Appdeck decrypts IPA archives on your Mac and writes a new file to your chosen folder. You can start with a local IPA or an app from your Apple Account.
+Appdeck is a native App Store browser for your Mac. Discover iPhone and iPad apps, choose a Store build and download and decrypt its IPA with ipadecrypt. You can also import an IPA you already have.
 
 ## Install on macOS
 
-Use macOS 26 or later. If you have an Appdeck disk image, open it in Finder, drag Appdeck into Applications, eject the disk image and launch Appdeck. I publish the guide and media in this repository. An installer and a live app-update feed are separate releases.
+Appdeck 1.0.0 requires **macOS 26 or later** and supports Apple silicon and Intel Macs. Download **[Appdeck-1.0.0-macOS.zip](https://github.com/mattisklein/Appdeck/releases/download/v1.0.0/Appdeck-1.0.0-macOS.zip)** from the release assets. Double-click the ZIP, move **Appdeck.app** to **Applications**, and open it there. The GitHub “Source code” archives do not contain the Mac app.
 
-The setup assistant opens inside the main window. To return to it later, choose **Store → Setup Assistant**.
+### Allow the unsigned app on first launch
 
-1. Click **Continue** on the welcome page. If ipadecrypt is missing, choose **Check for Updates**, then **Install ipadecrypt**. Appdeck downloads the official binary, verifies its release digest and installs it system-wide. macOS can request administrator authorization for the install location.
-2. Sign in with the Apple Account that owns your apps. The password field appears below the email field. Appdeck uses ipadecrypt’s local Store session and recognizes an existing sign-in. I do not receive your account credentials.
-3. Check the setup status. A Store session and a local decryption credential are separate requirements. Restarting ipadecrypt 0.9.0’s device assistant asks Apple to authenticate again.
-4. Choose **Prefer to save elsewhere?** to pick your output folder. You can change it later under **Settings → Store → Download folder**.
+Version 1.0.0 has no Apple Developer ID signature and is not notarized by Apple. Its ad-hoc integrity signature permits execution on Apple silicon but does not identify a verified developer.
+
+1. Try to launch Appdeck from Applications and dismiss the macOS warning.
+2. Open **System Settings → Privacy & Security** and scroll to the security notice for Appdeck.
+3. Choose **Open Anyway**, confirm and authenticate if requested, then open Appdeck again.
+
+Only make this exception for a copy you trust from this repository’s Releases. You do not need to disable Gatekeeper globally. If macOS reports malware or a modified application, stop and download a fresh copy rather than overriding that warning. [Apple’s first-launch instructions](https://support.apple.com/en-us/102445)
+
+For an optional download-integrity check, put the release’s `SHA256SUMS` file beside the ZIP, open Terminal in that folder and run:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+### Set up downloads and decryption
+
+The setup assistant opens inside the main window. Choose **Browse First** to use the catalog without signing in. To return to setup later, choose **Store → Setup Assistant**.
+
+1. If ipadecrypt is missing, choose **Check for Updates**, then **Install ipadecrypt**. Appdeck downloads the official binary, verifies its release digest and installs it system-wide. macOS can request administrator authorization for the install location.
+2. Sign in with the Apple Account that owns your apps and enter its two-factor code if requested. Appdeck uses ipadecrypt’s local Store session and recognizes an existing sign-in. Your credentials are not sent to Appdeck’s developer.
+3. Connect and unlock a jailbroken iPhone or iPad with an SSH service, SFTP support and an installed App Store app from the same Apple Account. This one-time step creates the account key used for decryption. If USB tools are missing, Appdeck installs them through [Homebrew](https://brew.sh/); install Homebrew first if it is not already available.
+4. Appdeck chooses a single connected device automatically, or asks which one to use. It discovers the SSH port and opens the USB tunnel. Rootless and rootful OpenSSH configurations are supported. A changed bootstrap login can be entered in place; if no configuration is readable, enter the device’s SSH port in the assistant. Enter the SSH user and password for the detected service when prompted. Rootless OpenSSH commonly uses `mobile`; the bootstrap service can use a different login.
+5. Keep the device connected until the assistant confirms that the account key is saved. Future downloads work without it. You can also choose **Paste key** or **Backup** to import an existing key for the same account.
+6. Choose **Prefer to save elsewhere?** to pick your output folder. You can change it later under **Settings → Store → Download folder**.
+
+A Store session and a local decryption key are separate requirements. Restarting ipadecrypt 0.9.0’s device assistant asks Apple to authenticate again. SSH-discovery retries within the same setup session preserve the Apple sign-in. If the device cannot start SFTP, install the OpenSSH SFTP server through the jailbreak’s package manager and try again.
 
 ## Decrypt a local IPA
 
@@ -33,7 +55,7 @@ Select an archive and press **Space** for Quick Look. Its inspector displays the
 
 ## Updates
 
-**Settings → Download & decrypt** checks ipadecrypt’s official releases. **Appdeck → Check for Appdeck updates…** uses Sparkle. Once I provide a signed package and reachable feed, installed clients can receive Appdeck updates. [Sparkle publishing](https://sparkle-project.org/documentation/publishing/)
+**Settings → Download & decrypt** checks ipadecrypt’s official releases. **Appdeck → Check for Appdeck updates…** uses Sparkle. The release includes an Ed25519-signed ZIP enclosure and appcast feed so installed clients can check the GitHub release channel. The Sparkle update signature is separate from Apple Developer ID signing; version 1.0.0 remains unnotarized. [Sparkle publishing](https://sparkle-project.org/documentation/publishing/)
 
 ## Keyboard shortcuts
 

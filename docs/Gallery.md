@@ -1,5 +1,21 @@
 # Inside Appdeck
 
+## Browse the App Store
+
+Explore featured collections, publisher screenshots and free and paid charts without signing in.
+
+![Discover collections and App Store apps](../media/discover.jpg)
+
+![Free and paid App Store rankings](../media/charts.jpg)
+
+## Download and decrypt
+
+Open a product page and choose **Download IPA**, or select an available historical build.
+
+![A product page with direct IPA download](../media/product.jpg)
+
+![Choosing a Store version and external build](../media/versions.jpg)
+
 ## Import and decrypt
 
 A Store download can still be preparing while a local IPA is already being decrypted. Each row has its own progress and cancel control.
