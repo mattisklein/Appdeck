@@ -50,6 +50,8 @@ tools/grid-lint.sh
 zsh -n build.sh tools/*.sh
 ```
 
+CI also runs the suite with `LIBDISPATCH_COOPERATIVE_POOL_STRICT=1` to catch interactive-process readers that could block Swift’s cooperative thread pool.
+
 Offline tests use temporary directories, synthetic accounts, helper executables and simulated USB/SSH services. They do not need your real Apple credentials or device. The optional checks below make real external requests or contact a connected device:
 
 ```sh

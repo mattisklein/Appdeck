@@ -32,6 +32,8 @@ jobs:
           zsh -n build.sh tools/*.sh
           tools/grid-lint.sh
       - name: Run offline tests
+        env:
+          LIBDISPATCH_COOPERATIVE_POOL_STRICT: '1'
         run: swift test --scratch-path "$RUNNER_TEMP/appdeck-build"
       - name: Build universal app and validate signatures
         env:

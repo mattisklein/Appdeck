@@ -115,7 +115,13 @@ import Foundation
     let handle = output.fileHandleForReading
     Task.detached { [weak self] in
       while true {
-        let bytes = handle.availableData
+        // Waiting for CLI input must not occupy Swift's cooperative thread pool.
+        // Several interactive sessions can otherwise prevent their own answers from running.
+        let bytes = await withCheckedContinuation { continuation in
+          DispatchQueue.global(qos: .utility).async {
+            continuation.resume(returning: handle.availableData)
+          }
+        }
         if bytes.isEmpty { break }
         await self?.receive(bytes, run: run)
       }
