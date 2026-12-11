@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible Appdeck problem
+body:
+  - type: markdown
+    attributes:
+      value: Do not include passwords, tokens, device identifiers, keys or IPA files. Use the private Security reporting option for sensitive issues.
+  - type: input
+    id: version
+    attributes:
+      label: Appdeck version
+      placeholder: 1.0.0 or a source commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: macOS version and Mac architecture
+      placeholder: macOS 26, Apple silicon or Intel
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the steps to reproduce and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details
+      description: For device setup, provide the jailbreak and SSH service versions, without identifiers or credentials. Attach only sanitized logs or screenshots.

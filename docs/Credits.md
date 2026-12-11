@@ -17,6 +17,8 @@ Store screenshots show public catalog listings and publisher artwork supplied by
 
 The opening composition for the welcome film was created with an image-generation model from real Appdeck screenshots. The interface close-ups use the original captures.
 
-## Reusing my documentation and media
+## Licenses and reuse
 
-Credit **mattisklein / Appdeck**, link to the license and indicate any changes when reusing my original guide, screenshots or video for noncommercial purposes. The license covers the material I own in this repository. Third-party artwork, software and trademarks retain their respective terms. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · [Full license](../LICENSE)
+Appdeck’s original code, scripts, documentation and design assets are licensed under [MIT](../LICENSE). The previous CC BY-NC 4.0 permissions for original documentation and product media remain valid; MIT is an additional permission grant.
+
+The MIT license does not relicense third-party software or publisher-owned artwork, app screenshots, names and trademarks visible in Store captures. Those retain their respective rights and licenses. Include the relevant attribution and third-party notices when redistributing a build. The build script bundles [software notices](../Resources/ThirdPartyNotices.txt) and Appdeck’s MIT license inside the app.

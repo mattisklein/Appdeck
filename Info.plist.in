@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.appdeck.store</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string><string>de</string></array>
+<key>CFBundleName</key><string>Appdeck</string>
+<key>CFBundleDisplayName</key><string>Appdeck</string>
+<key>CFBundleExecutable</key><string>Appdeck</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundleIconName</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>__BUILD__</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSContactsUsageDescription</key><string>Appdeck reads your My Card name and photo only when its email matches your signed-in Apple Account.</string>
+<key>SUFeedURL</key><string>https://github.com/mattisklein/Appdeck/releases/latest/download/appcast.xml</string>
+<key>SUPublicEDKey</key><string>SqkxlrWq4fW/yjyLfK00+lyqw6JWLejxNVokhyUFj+4=</string>
+<key>SUEnableAutomaticChecks</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+</dict></plist>

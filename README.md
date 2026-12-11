@@ -1,8 +1,10 @@
 # Appdeck
 
+[![Build and test](https://github.com/mattisklein/Appdeck/actions/workflows/ci.yml/badge.svg)](https://github.com/mattisklein/Appdeck/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Browse the App Store on your Mac. Download and decrypt IPAs directly.**
 
-Appdeck is a native macOS browser for iPhone and iPad apps. Explore charts and categories, search the Store, open product pages and save decrypted IPA files with [ipadecrypt](https://github.com/londek/ipadecrypt). You can browse without signing in.
+Appdeck is an open-source, native macOS browser for iPhone and iPad apps. Explore charts and categories, search the Store, open product pages and save decrypted IPA files with [ipadecrypt](https://github.com/londek/ipadecrypt). You can browse without signing in.
 
 [**Download Appdeck 1.0.0**](https://github.com/mattisklein/Appdeck/releases/download/v1.0.0/Appdeck-1.0.0-macOS.zip) · [Release notes](https://github.com/mattisklein/Appdeck/releases/tag/v1.0.0) · [User guide](docs/Guide.md) · [Gallery](docs/Gallery.md)
 
@@ -40,8 +42,25 @@ Choose **Browse First** to explore the Store immediately. For downloads and decr
 
 Sign-in and decryption run locally through ipadecrypt. Appdeck does not send your Apple Account credentials to its developer. [Detailed setup and troubleshooting](docs/Guide.md)
 
+## Build from source
+
+Install **Xcode 26 or later** with Swift 6.2 or newer and select it as your active developer directory. A normal build needs no Apple Account, jailbroken device, signing certificate or private update key.
+
+```sh
+git clone https://github.com/mattisklein/Appdeck.git
+cd Appdeck
+SIGN_IDENTITY=- ./build.sh
+swift test
+```
+
+The build resolves the pinned dependencies, generates the icon from the included Icon Composer sources, embeds the framework and archive helper, and installs an ad-hoc-signed app to `~/Applications/Appdeck.app`. Use `./build.sh --open` to launch it. Prefer a separate install directory if you already use the release build.
+
+[Build, package and fork instructions](docs/BUILDING.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
+
 ## Credits and license
 
-Appdeck uses ipadecrypt for Store sessions, IPA downloads and decryption, Sparkle for app updates, and ZIPFoundation for archive inspection. App availability depends on your account and storefront. Appdeck is an independent app and is not affiliated with Apple.
+Appdeck’s original source code, tests, build scripts, documentation and design assets are available under the **MIT license**, including use, modification and redistribution for commercial purposes. The original documentation and media were previously offered under CC BY-NC 4.0; this MIT permission is an additional grant and does not revoke earlier permissions.
 
-This repository contains the Appdeck downloads, product guide and media. Original documentation and media are licensed under **CC BY-NC 4.0**; third-party software, app artwork and trademarks retain their respective terms. [Sources and attribution](docs/Credits.md) · [License](LICENSE)
+Third-party software retains its own licenses. Publisher app artwork, screenshots, names and trademarks shown in App Store captures remain the property of their respective owners; the MIT grant covers only material owned by Appdeck’s maintainer. See [Third-party notices](Resources/ThirdPartyNotices.txt) and [Sources and attribution](docs/Credits.md).
+
+Appdeck uses ipadecrypt for Store sessions, IPA downloads and decryption, Sparkle for app updates, and ZIPFoundation for archive inspection. ipadecrypt is installed separately from its official releases. App availability depends on your account and storefront. Appdeck is independent and is not affiliated with Apple.
