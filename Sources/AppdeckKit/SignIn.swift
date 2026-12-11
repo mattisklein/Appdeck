@@ -117,11 +117,7 @@ import Foundation
       while true {
         // Waiting for CLI input must not occupy Swift's cooperative thread pool.
         // Several interactive sessions can otherwise prevent their own answers from running.
-        let bytes = await withCheckedContinuation { continuation in
-          DispatchQueue.global(qos: .utility).async {
-            continuation.resume(returning: handle.availableData)
-          }
-        }
+        let bytes = await BlockingIO.run { handle.availableData }
         if bytes.isEmpty { break }
         await self?.receive(bytes, run: run)
       }
@@ -334,7 +330,7 @@ import Foundation
     if let cleanup {
       try? FileManager.default.removeItem(at: cleanup)
       Task.detached {
-        proc?.waitUntilExit()
+        await BlockingIO.run { proc?.waitUntilExit() }
         try? FileManager.default.removeItem(at: cleanup)
       }
     }

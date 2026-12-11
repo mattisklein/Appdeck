@@ -137,7 +137,7 @@ public final class Runner: @unchecked Sendable {
     onLine: @escaping @Sendable (String) -> Void = { _ in }
   ) async throws -> String {
     try await withTaskCancellationHandler {
-      try await Task.detached {
+      try await BlockingIO.run {
         let task = Process()
         let pipe = Pipe()
         var reader = pipe.fileHandleForReading
@@ -195,7 +195,7 @@ public final class Runner: @unchecked Sendable {
           throw AppError(String(format: L("Process exited (%d)."), task.terminationStatus))
         }
         return output
-      }.value
+      }
     } onCancel: {
       self.stop()
     }

@@ -21,7 +21,7 @@ public enum ExportPlatform: String, CaseIterable, Identifiable, Codable, Sendabl
 
   public func verify(archive: URL) async throws {
     guard self != .automatic else { return }
-    try await Task.detached {
+    try await BlockingIO.run {
       let watch = self == .watch
       let pattern = watch ? "Payload/*.app/Watch/*.app/Info.plist" : "Payload/*.app/Info.plist"
       let listing = try Self.zipOutput(archive, "-Z1", pattern)
@@ -59,7 +59,7 @@ public enum ExportPlatform: String, CaseIterable, Identifiable, Codable, Sendabl
       }
       throw AppError(
         String(format: L("The package contains no verified %@ app."), self.platformName))
-    }.value
+    }
     try Task.checkCancellation()
   }
 

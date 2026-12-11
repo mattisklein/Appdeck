@@ -129,7 +129,7 @@ public enum USBTools {
   {
     try Task.checkCancellation()
     if let previous = terminateChild() {
-      lastExit = Task.detached { previous.waitUntilExit() }
+      lastExit = Task.detached { await BlockingIO.run { previous.waitUntilExit() } }
     }
     await lastExit?.value
     try Task.checkCancellation()
@@ -165,9 +165,9 @@ public enum USBTools {
           try await Task.sleep(for: .milliseconds(100))
         }
         guard opened else { throw AppError(L("Could not open the USB SSH tunnel.")) }
-        let service = await Task.detached {
+        let service = await BlockingIO.run {
           Self.service(localPort: port, devicePort: devicePort)
-        }.value
+        }
         try Task.checkCancellation()
         guard child === process else { throw CancellationError() }
         guard process.isRunning else { throw AppError(L("Could not open the USB SSH tunnel.")) }
@@ -175,7 +175,7 @@ public enum USBTools {
         child = nil
         process.terminate()
         // Wait for this listener to release the port before trying the next device port.
-        lastExit = Task.detached { process.waitUntilExit() }
+        lastExit = Task.detached { await BlockingIO.run { process.waitUntilExit() } }
         await lastExit?.value
       } catch {
         if child === process { stop() }
@@ -187,7 +187,7 @@ public enum USBTools {
 
   public func stop() {
     guard let process = terminateChild() else { return }
-    lastExit = Task.detached { process.waitUntilExit() }
+    lastExit = Task.detached { await BlockingIO.run { process.waitUntilExit() } }
   }
 
   private func terminateChild() -> Process? {
