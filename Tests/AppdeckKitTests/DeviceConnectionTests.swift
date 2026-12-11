@@ -7,7 +7,7 @@ import Testing
   private let device = USBDevice(id: "00008110-0000000000000001", name: "Fixture iPad")
 
   private func write(_ source: String, to url: URL) throws -> URL {
-    try Data(source.utf8).write(to: url)
+    try TestScripts.data(source).write(to: url)
     try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: url.path)
     return url
   }

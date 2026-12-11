@@ -28,8 +28,10 @@ jobs:
           xcodebuild -version
           swift --version
       - name: Prepare offline fixture interpreter
-        # A fresh runner's first Python launch can exceed the simulated USB listener's deadline.
-        run: /usr/bin/python3 -c 'import json, os, pathlib, socket, subprocess, sys, time; print(sys.version)'
+        # Bypass repeated Xcode tool-resolution shims in parallel executable fixtures.
+        run: |
+          /usr/bin/python3 -c 'import json, os, pathlib, socket, subprocess, sys, time; print(sys.version)'
+          echo "APPDECK_TEST_PYTHON=$(/usr/bin/xcrun --find python3)" >> "$GITHUB_ENV"
       - name: Check shell scripts and layout
         run: |
           zsh -n build.sh tools/*.sh

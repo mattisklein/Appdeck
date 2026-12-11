@@ -53,7 +53,7 @@ import Testing
       else:
           print('[fail] mint failed: fixture SSH error', flush=True)
       """#.replacingOccurrences(of: "'RESULT'", with: "'" + result + "'")
-    try Data(script.utf8).write(to: file)
+    try TestScripts.data(script).write(to: file)
     try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: file.path)
     return file
   }
@@ -210,7 +210,7 @@ import Testing
       (stage / 'credentials').mkdir()
       (stage / 'credentials/123.bin').write_bytes(bytes(range(16)))
       """#
-    try Data(script.utf8).write(to: command)
+    try TestScripts.data(script).write(to: command)
     try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: command.path)
     let login = StoreSignIn(destination: root)
     defer { login.cancel() }
@@ -255,7 +255,7 @@ import Testing
           except OSError: pass
           connection.close()
       """#
-    try Data(script.utf8).write(to: command)
+    try TestScripts.data(script).write(to: command)
     try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: command.path)
     let tunnel = USBTunnel()
     defer { tunnel.stop() }
@@ -316,7 +316,7 @@ import Testing
               except OSError: pass
           connection.close()
       """#.replacingOccurrences(of: "ANSWERING_PORT", with: String(answeringPort))
-    try Data(script.utf8).write(to: command)
+    try TestScripts.data(script).write(to: command)
     try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: command.path)
     let tunnel = USBTunnel()
     defer { tunnel.stop() }
@@ -399,7 +399,7 @@ import Testing
       Path(__file__ + '.stage').write_text(str(secret.parent))
       print('REPLY')
       """#.replacingOccurrences(of: "REPLY", with: reply)
-    try Data(script.utf8).write(to: command)
+    try TestScripts.data(script).write(to: command)
     try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: command.path)
     do {
       let ports = try await SSHBootstrap.ports(
@@ -454,7 +454,7 @@ import Testing
       command = command.replace(' /etc/ssh/sshd_config;', ';')
       subprocess.run(['/bin/sh', '-c', command], check=True)
       """#
-    try Data(script.utf8).write(to: command)
+    try TestScripts.data(script).write(to: command)
     try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: command.path)
     #expect(try await SSHBootstrap.ports(localPort: 43210, executable: command) == [48213, 48214])
   }
